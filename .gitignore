@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# Logs (regenerated on every run)
+logs/*
+!logs/.gitkeep
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+
+# NOTE on data: in a real company you would NEVER commit raw customer data.
+# This dataset is synthetic (example.com emails), and the CSVs are graded
+# deliverables, so they are committed here on purpose.
