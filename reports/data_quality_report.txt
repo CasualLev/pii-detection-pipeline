@@ -1,0 +1,120 @@
+DATA QUALITY REPORT - customers_raw.csv
+Generated: 2026-12-03 19:41:37
+Rows: 220 | Columns: 10
+
+============================================================
+1. COMPLETENESS (missing values per column)
+============================================================
+                empty  placeholder  missing_%
+customer_id         0            0        0.0
+first_name          4            0        1.8
+last_name           0            0        0.0
+email               4            0        1.8
+phone               4            0        1.8
+date_of_birth       0            0        0.0
+address             4            1        2.3
+income              4            0        1.8
+account_status      0            0        0.0
+created_date        0            0        0.0
+
+============================================================
+2. DATA TYPES (stored type vs expected type)
+============================================================
+       column stored_as expected  failed_conversion                                                    examples
+  customer_id       str  Integer                  0                                                          []
+       income       str  Numeric                  0                                                          []
+date_of_birth       str     Date                  8 [2024-02-30, March 25, 1972, 1990-13-05, November 10, 1970]
+ created_date       str     Date                  4                        [13/40/2026, 2026-02-30, not-a-date]
+
+All columns are stored as text. Dates must be converted to datetime,
+and some date values cannot be converted at all.
+
+============================================================
+3. FORMAT ISSUES
+============================================================
+Phone not in XXX-XXX-XXXX format: 8
+customer_id           phone
+        139           12345
+        163    555-CALL-NOW
+        195    525.663.5455
+        197  (796) 800-5240
+        198    555-CALL-NOW
+        207  (515) 674-5341
+        210 +1-466-378-1509
+        215 000-000-0000000
+
+date_of_birth not in YYYY-MM-DD format: 4
+customer_id     date_of_birth
+        150    March 25, 1972
+        157 November 10, 1970
+        180        21-04-1964
+        183        12/18/1995
+
+created_date not in YYYY-MM-DD format: 3
+customer_id created_date
+        135   13/40/2026
+        212   not-a-date
+        216   13/40/2026
+
+============================================================
+4. UNIQUENESS (customer_id)
+============================================================
+Total rows: 220 | Unique IDs: 216 | Rows sharing an ID: 8
+customer_id first_name last_name                            email
+         31      Linda     White        linda.white31@example.net
+         31      Donna  Thompson    donna.thompson201@example.net
+         57    Richard    Wilson     richard.wilson57@example.com
+         57     Thomas     Moore thomas.moore169@mail.example.com
+         61       Mark  Thompson mark.thompson61@mail.example.com
+         61    Anthony     Davis     anthony.davis165@example.net
+         64  Elizabeth    Thomas   elizabeth.thomas64@example.net
+         64      David Hernandez   david.hernandez202@example.net
+
+These are DIFFERENT customers sharing an ID, not repeated rows,
+so they must not be removed with drop_duplicates().
+
+============================================================
+5. INVALID VALUES
+============================================================
+                                       check  count         customer_ids
+date_of_birth: impossible date (e.g. Feb 30)      4 [148, 152, 182, 187]
+       created_date: impossible date or text      4 [135, 172, 212, 216]
+                             age > 150 years      4 [142, 151, 153, 154]
+                 date_of_birth in the future      4 [176, 189, 204, 206]
+                  created_date in the future      0                   []
+                             negative income      4 [143, 146, 199, 200]
+                        income > $10,000,000      4 [140, 166, 194, 218]
+
+============================================================
+6. CATEGORICAL VALIDITY (account_status)
+============================================================
+Allowed: ['active', 'inactive', 'suspended']
+        value  count  valid  fixable
+     'active'     78   True    False
+  'suspended'     66   True    False
+   'inactive'     64   True    False
+  'SUSPENDED'      3  False     True
+    'unknown'      2  False    False
+ ' inactive '      2  False     True
+     'closed'      1  False    False
+' suspended '      1  False     True
+     'ACTIVE'      1  False     True
+ 'ACTIVE-ish'      1  False    False
+   ' active '      1  False     True
+
+fixable = becomes valid after trimming spaces and lowercasing.
+
+============================================================
+7. OTHER ISSUES (names, email, address)
+============================================================
+                         check  count                                                                        examples
+      first_name: extra spaces      4                                              [  Mark  ,   Barbara  ,   Betty  ]
+  first_name: not letters only      0                                                                              []
+   first_name: length not 2-50      4                  [MaximilianusMaximilianusMaximilianusMaximilianusMaximilianus]
+    first_name: not Title Case      8 [JOSEPH, MaximilianusMaximilianusMaximilianusMaximilianusMaximilianus, MATTHEW]
+       last_name: extra spaces      4                                                       [ Garcia,  Perez,  Smith]
+   last_name: not letters only      4                                                       [O'Br13n, Smith$, 123456]
+    last_name: length not 2-50      0                                                                              []
+     last_name: not Title Case      6                                                      [O'Br13n, martinez, brown]
+         email: invalid format      4                       [missing.domain@, @nodomain.com, spaced name@example.com]
+address: shorter than 10 chars      4                                                                   [1 A St, N/A]
