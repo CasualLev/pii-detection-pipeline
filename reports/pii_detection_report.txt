@@ -1,0 +1,73 @@
+PII DETECTION REPORT - customers_raw.csv
+Generated: 2026-12-04 11:40:20
+Records scanned: 220
+
+============================================================
+1. PII INVENTORY (by column)
+============================================================
+       column    pii_type            category sensitivity  records_exposed  exposure_%
+   first_name        Name   Direct identifier      Medium              216        98.2
+    last_name        Name   Direct identifier      Medium              220       100.0
+        email     Contact   Direct identifier        High              216        98.2
+        phone     Contact   Direct identifier        High              216        98.2
+date_of_birth    Personal    Quasi-identifier        High              220       100.0
+      address    Location    Quasi-identifier        High              216        98.2
+       income   Financial Sensitive attribute        High              216        98.2
+  customer_id Internal ID Indirect identifier         Low              220       100.0
+
+Not PII: ['account_status', 'created_date']
+
+============================================================
+2. REGEX SCAN (matches per column, all columns scanned)
+============================================================
+                email  phone  ssn  credit_card
+customer_id         0      0    0            0
+first_name          0      0    0            0
+last_name           0      0    0            0
+email             213      0    0            0
+phone               0    213    0            0
+date_of_birth       0      0    0            0
+address             0      0    0            0
+income              0      0    0            0
+account_status      0      0    0            0
+created_date        0      0    0            0
+
+============================================================
+3. DETECTION GAPS (filled values the regex did not match)
+============================================================
+column  filled  pattern_found                                   not_detected
+ email     216            213 [missing.domain@, @nodomain.com, not-an-email]
+ phone     216            213            [12345, 555-CALL-NOW, 555-CALL-NOW]
+
+Undetected values are malformed (e.g. 'not-an-email', '555-CALL-NOW').
+They still sit in PII columns, so they are treated as PII anyway.
+
+============================================================
+4. HIDDEN LINKAGES
+============================================================
+Emails that contain the customer's name: 212 of 216
+  -> masking the name columns alone does NOT hide who the customer is.
+Records uniquely identified by DOB + ZIP code alone: 212 of 212
+  (100%) -> no name needed to re-identify a customer.
+
+============================================================
+5. RISK QUANTIFICATION
+============================================================
+                                  metric      value
+                 Total PII values stored       1740
+             High-sensitivity PII values       1084
+Records with a complete identity profile 204 of 220
+     Records with full identity + income 200 of 220
+
+============================================================
+6. BREACH IMPACT ASSESSMENT
+============================================================
+        data_exposed                                what_an_attacker_can_do severity
+Name + email + phone             Targeted phishing, spam, SIM-swap attempts     High
+Name + DOB + address Identity theft, pass security questions, open accounts Critical
+   Income + identity        Target wealthy customers for fraud or extortion     High
+      DOB + ZIP only             Re-identify customers in 'anonymised' data     High
+
+Overall risk: HIGH. A breach would expose complete identity profiles plus
+financial data for nearly every customer. For a fintech this also means
+regulatory penalties (e.g. GDPR), mandatory breach notification, and loss of trust.
