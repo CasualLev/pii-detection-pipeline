@@ -1,0 +1,153 @@
+VALIDATION RESULTS - customers_raw.csv
+Generated: 2026-12-04 12:49:27
+Tool: Pandera (schema in src/validator.py)
+
+============================================================
+1. OVERVIEW
+============================================================
+                        metric value
+                Rows validated   220
+        Rows passing all rules   132
+Rows with at least one failure    88
+           Total rule failures    96
+                     Pass rate 60.0%
+
+============================================================
+2. FAILURES BY RULE
+============================================================
+        column                 check  failures
+account_status        allowed status        12
+   customer_id                unique         8
+ date_of_birth valid YYYY-MM-DD date         8
+         phone   format XXX-XXX-XXXX         8
+     last_name       alphabetic only         8
+        income     between 0 and 10M         8
+  created_date valid YYYY-MM-DD date         4
+       address             not empty         4
+       address         length 10-200         4
+         email             not empty         4
+ date_of_birth     not in the future         4
+ date_of_birth            age <= 150         4
+         email    valid email format         4
+    first_name             not empty         4
+    first_name           length 2-50         4
+    first_name       alphabetic only         4
+         phone             not empty         4
+
+============================================================
+3. FAILURES BY COLUMN
+============================================================
+        column  failures
+ date_of_birth        16
+         phone        12
+account_status        12
+    first_name        12
+   customer_id         8
+     last_name         8
+       address         8
+        income         8
+         email         8
+  created_date         4
+
+============================================================
+4. EVERY FAILURE (row / column level)
+============================================================
+ csv_line customer_id         column                 check                                                 failure_case
+       32          31    customer_id                unique                                                           31
+       58          57    customer_id                unique                                                           57
+       62          61    customer_id                unique                                                           61
+       65          64    customer_id                unique                                                           64
+      134         133      last_name       alphabetic only                                                      O'Br13n
+      135         134        address         length 10-200                                                       1 A St
+      136         135   created_date valid YYYY-MM-DD date                                                   13/40/2026
+      138         137          phone             not empty                                                          NaN
+      139         138        address             not empty                                                          NaN
+      140         139          phone   format XXX-XXX-XXXX                                                        12345
+      141         140         income     between 0 and 10M                                                  48585388.93
+      142         141          phone             not empty                                                          NaN
+      143         142  date_of_birth            age <= 150                                                   1838-02-28
+      144         143         income     between 0 and 10M                                                    -15292.13
+      145         144 account_status        allowed status                                                    SUSPENDED
+      146         145 account_status        allowed status                                                       closed
+      147         146         income     between 0 and 10M                                                     -27260.3
+      148         147     first_name           length 2-50 MaximilianusMaximilianusMaximilianusMaximilianusMaximilianus
+      149         148  date_of_birth valid YYYY-MM-DD date                                                   2024-02-30
+      150         149          email    valid email format                                              missing.domain@
+      151         150  date_of_birth valid YYYY-MM-DD date                                               March 25, 1972
+      152         151  date_of_birth            age <= 150                                                   1859-02-26
+      153         152  date_of_birth valid YYYY-MM-DD date                                                   1990-13-05
+      154         153  date_of_birth            age <= 150                                                   1839-02-06
+      155         154  date_of_birth            age <= 150                                                   1868-01-07
+      156         155          email    valid email format                                                @nodomain.com
+      157         156     first_name             not empty                                                          NaN
+      158         157  date_of_birth valid YYYY-MM-DD date                                            November 10, 1970
+      159         158 account_status        allowed status                                                   suspended 
+      159         158     first_name       alphabetic only                                                       Mark  
+      159         158      last_name       alphabetic only                                                       Garcia
+      160         159 account_status        allowed status                                                    SUSPENDED
+      161         160     first_name           length 2-50 MaximilianusMaximilianusMaximilianusMaximilianusMaximilianus
+      162         161 account_status        allowed status                                                       ACTIVE
+      163         162     first_name           length 2-50 MaximilianusMaximilianusMaximilianusMaximilianusMaximilianus
+      164         163          phone   format XXX-XXX-XXXX                                                 555-CALL-NOW
+      165         164     first_name           length 2-50 MaximilianusMaximilianusMaximilianusMaximilianusMaximilianus
+      166          61    customer_id                unique                                                           61
+      167         166         income     between 0 and 10M                                                  44036548.38
+      168         167 account_status        allowed status                                                      unknown
+      169         168        address         length 10-200                                                       1 A St
+      170          57    customer_id                unique                                                           57
+      171         170        address             not empty                                                          NaN
+      172         171        address             not empty                                                          NaN
+      173         172   created_date valid YYYY-MM-DD date                                                   2026-02-30
+      174         173     first_name             not empty                                                          NaN
+      175         174        address         length 10-200                                                       1 A St
+      176         175 account_status        allowed status                                                      unknown
+      177         176  date_of_birth     not in the future                                                   2027-12-21
+      178         177        address             not empty                                                          NaN
+      179         178      last_name       alphabetic only                                                       Smith$
+      180         179          phone             not empty                                                          NaN
+      181         180  date_of_birth valid YYYY-MM-DD date                                                   21-04-1964
+      182         181          email             not empty                                                          NaN
+      183         182  date_of_birth valid YYYY-MM-DD date                                                   2024-02-30
+      184         183  date_of_birth valid YYYY-MM-DD date                                                   12/18/1995
+      186         185     first_name             not empty                                                          NaN
+      187         186 account_status        allowed status                                                    inactive 
+      187         186     first_name       alphabetic only                                                    Barbara  
+      187         186      last_name       alphabetic only                                                        Perez
+      188         187  date_of_birth valid YYYY-MM-DD date                                                   2024-02-30
+      189         188        address         length 10-200                                                          N/A
+      190         189  date_of_birth     not in the future                                                   2034-07-25
+      191         190 account_status        allowed status                                                   ACTIVE-ish
+      192         191          phone             not empty                                                          NaN
+      193         192          email             not empty                                                          NaN
+      194         193 account_status        allowed status                                                      active 
+      194         193     first_name       alphabetic only                                                      Betty  
+      194         193      last_name       alphabetic only                                                        Smith
+      195         194         income     between 0 and 10M                                                  25849779.11
+      196         195          phone   format XXX-XXX-XXXX                                                 525.663.5455
+      197         196      last_name       alphabetic only                                                       123456
+      198         197          phone   format XXX-XXX-XXXX                                               (796) 800-5240
+      199         198          phone   format XXX-XXX-XXXX                                                 555-CALL-NOW
+      200         199         income     between 0 and 10M                                                     -7405.05
+      201         200         income     between 0 and 10M                                                     -48451.6
+      202          31    customer_id                unique                                                           31
+      203          64    customer_id                unique                                                           64
+      204         203          email             not empty                                                          NaN
+      205         204  date_of_birth     not in the future                                                   2027-10-23
+      206         205 account_status        allowed status                                                    SUSPENDED
+      207         206  date_of_birth     not in the future                                                   2035-10-28
+      208         207          phone   format XXX-XXX-XXXX                                               (515) 674-5341
+      209         208          email    valid email format                                      spaced name@example.com
+      210         209          email    valid email format                                                 not-an-email
+      211         210          phone   format XXX-XXX-XXXX                                              +1-466-378-1509
+      212         211     first_name             not empty                                                          NaN
+      213         212   created_date valid YYYY-MM-DD date                                                   not-a-date
+      214         213          email             not empty                                                          NaN
+      216         215          phone   format XXX-XXX-XXXX                                              000-000-0000000
+      217         216   created_date valid YYYY-MM-DD date                                                   13/40/2026
+      218         217 account_status        allowed status                                                    inactive 
+      218         217     first_name       alphabetic only                                                      Kevin  
+      218         217      last_name       alphabetic only                                                      Johnson
+      219         218         income     between 0 and 10M                                                  42946936.78
+      220         219      last_name       alphabetic only                                                      O'Br13n
+
+csv_line = line number in customers_raw.csv (line 1 is the header)
