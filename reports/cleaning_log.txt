@@ -1,0 +1,146 @@
+CLEANING LOG - customers_raw.csv -> customers_cleaned.csv
+Generated: 2026-12-04 15:55:46
+
+============================================================
+1. STRATEGY
+============================================================
+FIX     values whose correct form is certain (spaces, case, phone/date formats)
+FLAG    values that cannot be fixed: set to empty, reason recorded in dq_issues
+REASSIGN duplicate customer IDs (different people) get new IDs after the max
+NEVER   delete rows or fill with invented placeholders
+
+============================================================
+2. CHANGES BY COLUMN
+============================================================
+action          fixed  reassigned duplicate ID  removed invalid value (flagged)
+column                                                                         
+account_status      8                        0                                4
+address             0                        0                                4
+created_date        0                        0                                4
+customer_id         0                        4                                0
+date_of_birth       4                        0                               12
+email               0                        0                                4
+first_name          8                        0                                4
+income              0                        0                                8
+last_name           8                        0                                4
+phone               4                        0                                4
+
+============================================================
+3. FLAGGED ROWS
+============================================================
+68 of 220 rows flagged
+
+dq_issues
+invalid date_of_birth     12
+invalid income             8
+invalid last_name          4
+invalid address            4
+invalid created_date       4
+missing income             4
+missing phone              4
+missing address            4
+invalid phone              4
+invalid account_status     4
+invalid first_name         4
+invalid email              4
+missing first_name         4
+missing email              4
+
+============================================================
+4. BEFORE vs AFTER VALIDATION
+============================================================
+                   before cleaning after cleaning
+rule failures                   96             56
+rows with failures              88             56
+pass rate                    60.0%          74.5%
+
+All remaining failures are in flagged rows: True
+
+============================================================
+5. EVERY CHANGE (csv_line = line in customers_raw.csv)
+============================================================
+ csv_line  customer_id         column                                                    old_value    new_value                          action
+      166          221    customer_id                                                           61          221         reassigned duplicate ID
+      170          222    customer_id                                                           57          222         reassigned duplicate ID
+      202          223    customer_id                                                           31          223         reassigned duplicate ID
+      203          224    customer_id                                                           64          224         reassigned duplicate ID
+      145          144     first_name                                                       JOSEPH       Joseph                           fixed
+      148          147     first_name MaximilianusMaximilianusMaximilianusMaximilianusMaximilianus          NaN removed invalid value (flagged)
+      159          158     first_name                                                       Mark           Mark                           fixed
+      160          159     first_name                                                      MATTHEW      Matthew                           fixed
+      161          160     first_name MaximilianusMaximilianusMaximilianusMaximilianusMaximilianus          NaN removed invalid value (flagged)
+      162          161     first_name                                                      MICHAEL      Michael                           fixed
+      163          162     first_name MaximilianusMaximilianusMaximilianusMaximilianusMaximilianus          NaN removed invalid value (flagged)
+      165          164     first_name MaximilianusMaximilianusMaximilianusMaximilianusMaximilianus          NaN removed invalid value (flagged)
+      187          186     first_name                                                    Barbara        Barbara                           fixed
+      194          193     first_name                                                      Betty          Betty                           fixed
+      206          205     first_name                                                      MATTHEW      Matthew                           fixed
+      218          217     first_name                                                      Kevin          Kevin                           fixed
+      134          133      last_name                                                      O'Br13n          NaN removed invalid value (flagged)
+      145          144      last_name                                                     martinez     Martinez                           fixed
+      159          158      last_name                                                       Garcia       Garcia                           fixed
+      160          159      last_name                                                        brown        Brown                           fixed
+      162          161      last_name                                                       martin       Martin                           fixed
+      179          178      last_name                                                       Smith$          NaN removed invalid value (flagged)
+      187          186      last_name                                                        Perez        Perez                           fixed
+      194          193      last_name                                                        Smith        Smith                           fixed
+      197          196      last_name                                                       123456          NaN removed invalid value (flagged)
+      206          205      last_name                                                      ramirez      Ramirez                           fixed
+      218          217      last_name                                                      Johnson      Johnson                           fixed
+      220          219      last_name                                                      O'Br13n          NaN removed invalid value (flagged)
+      150          149          email                                              missing.domain@          NaN removed invalid value (flagged)
+      156          155          email                                                @nodomain.com          NaN removed invalid value (flagged)
+      209          208          email                                      spaced name@example.com          NaN removed invalid value (flagged)
+      210          209          email                                                 not-an-email          NaN removed invalid value (flagged)
+      140          139          phone                                                        12345          NaN removed invalid value (flagged)
+      164          163          phone                                                 555-CALL-NOW          NaN removed invalid value (flagged)
+      196          195          phone                                                 525.663.5455 525-663-5455                           fixed
+      198          197          phone                                               (796) 800-5240 796-800-5240                           fixed
+      199          198          phone                                                 555-CALL-NOW          NaN removed invalid value (flagged)
+      208          207          phone                                               (515) 674-5341 515-674-5341                           fixed
+      211          210          phone                                              +1-466-378-1509 466-378-1509                           fixed
+      216          215          phone                                              000-000-0000000          NaN removed invalid value (flagged)
+      143          142  date_of_birth                                                   1838-02-28          NaN removed invalid value (flagged)
+      149          148  date_of_birth                                                   2024-02-30          NaN removed invalid value (flagged)
+      151          150  date_of_birth                                               March 25, 1972   1972-03-25                           fixed
+      152          151  date_of_birth                                                   1859-02-26          NaN removed invalid value (flagged)
+      153          152  date_of_birth                                                   1990-13-05          NaN removed invalid value (flagged)
+      154          153  date_of_birth                                                   1839-02-06          NaN removed invalid value (flagged)
+      155          154  date_of_birth                                                   1868-01-07          NaN removed invalid value (flagged)
+      158          157  date_of_birth                                            November 10, 1970   1970-11-10                           fixed
+      177          176  date_of_birth                                                   2027-12-21          NaN removed invalid value (flagged)
+      181          180  date_of_birth                                                   21-04-1964   1964-04-21                           fixed
+      183          182  date_of_birth                                                   2024-02-30          NaN removed invalid value (flagged)
+      184          183  date_of_birth                                                   12/18/1995   1995-12-18                           fixed
+      188          187  date_of_birth                                                   2024-02-30          NaN removed invalid value (flagged)
+      190          189  date_of_birth                                                   2034-07-25          NaN removed invalid value (flagged)
+      205          204  date_of_birth                                                   2027-10-23          NaN removed invalid value (flagged)
+      207          206  date_of_birth                                                   2035-10-28          NaN removed invalid value (flagged)
+      135          134        address                                                       1 A St          NaN removed invalid value (flagged)
+      169          168        address                                                       1 A St          NaN removed invalid value (flagged)
+      175          174        address                                                       1 A St          NaN removed invalid value (flagged)
+      189          188        address                                                          N/A          NaN removed invalid value (flagged)
+      141          140         income                                                  48585388.93          NaN removed invalid value (flagged)
+      144          143         income                                                    -15292.13          NaN removed invalid value (flagged)
+      147          146         income                                                     -27260.3          NaN removed invalid value (flagged)
+      167          166         income                                                  44036548.38          NaN removed invalid value (flagged)
+      195          194         income                                                  25849779.11          NaN removed invalid value (flagged)
+      200          199         income                                                     -7405.05          NaN removed invalid value (flagged)
+      201          200         income                                                     -48451.6          NaN removed invalid value (flagged)
+      219          218         income                                                  42946936.78          NaN removed invalid value (flagged)
+      145          144 account_status                                                    SUSPENDED    suspended                           fixed
+      146          145 account_status                                                       closed          NaN removed invalid value (flagged)
+      159          158 account_status                                                   suspended     suspended                           fixed
+      160          159 account_status                                                    SUSPENDED    suspended                           fixed
+      162          161 account_status                                                       ACTIVE       active                           fixed
+      168          167 account_status                                                      unknown          NaN removed invalid value (flagged)
+      176          175 account_status                                                      unknown          NaN removed invalid value (flagged)
+      187          186 account_status                                                    inactive      inactive                           fixed
+      191          190 account_status                                                   ACTIVE-ish          NaN removed invalid value (flagged)
+      194          193 account_status                                                      active        active                           fixed
+      206          205 account_status                                                    SUSPENDED    suspended                           fixed
+      218          217 account_status                                                    inactive      inactive                           fixed
+      136          135   created_date                                                   13/40/2026          NaN removed invalid value (flagged)
+      173          172   created_date                                                   2026-02-30          NaN removed invalid value (flagged)
+      213          212   created_date                                                   not-a-date          NaN removed invalid value (flagged)
+      217          216   created_date                                                   13/40/2026          NaN removed invalid value (flagged)
