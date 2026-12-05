@@ -1,0 +1,11 @@
+PIPELINE EXECUTION REPORT
+============================================================
+Status:   FAILED
+Input:    wrong_file.csv
+Started:  2026-12-05 23:50:58
+Finished: 2026-12-05 23:50:58
+Duration: 0.02s
+
+STEPS
+------------------------------------------------------------
+Load        FAILED    0.00s  FileNotFoundError: Input file not found: wrong_file.csv
