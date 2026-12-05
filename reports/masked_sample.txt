@@ -1,0 +1,82 @@
+MASKED SAMPLE - before / after comparison
+Generated: 2026-12-05 22:03:25
+Source: customers_cleaned.csv -> customers_masked.csv (220 rows)
+
+============================================================
+1. MASKING RULES
+============================================================
+first_name / last_name  John               -> J***
+email                   john.doe@gmail.com -> j***@gmail.com
+phone                   555-123-4567       -> ***-***-4567
+address                 anything           -> [MASKED ADDRESS]
+date_of_birth           1985-03-15         -> 1985-**-**
+income (extra)          117447.43          -> 100k-150k
+Not masked: customer_id (internal key), account_status, created_date, dq_flag, dq_issues
+
+============================================================
+2. BEFORE / AFTER SAMPLE
+============================================================
+customer_id 1
+    first_name     Linda                                    -> L***
+    last_name      Smith                                    -> S***
+    email          linda.smith1@example.net                 -> l***@example.net
+    phone          450-428-3286                             -> ***-***-3286
+    address        9035 Oak Avenue, Arlington, VA 22201     -> [MASKED ADDRESS]
+    date_of_birth  1992-02-22                               -> 1992-**-**
+    income         117447.43                                -> 100k-150k
+
+customer_id 2
+    first_name     Andrew                                   -> A***
+    last_name      Martin                                   -> M***
+    email          andrew.martin2@example.com               -> a***@example.com
+    phone          774-403-9928                             -> ***-***-9928
+    address        9754 Elm Street, Springfield, IL 62701   -> [MASKED ADDRESS]
+    date_of_birth  1971-04-15                               -> 1971-**-**
+    income         188867.16                                -> 150k-200k
+
+customer_id 137
+    first_name     Lisa                                     -> L***
+    last_name      Moore                                    -> M***
+    email          lisa.moore137@example.net                -> l***@example.net
+    phone          (empty)                                  -> (empty)
+    address        2046 Cedar Lane, Riverside, CA 92501     -> [MASKED ADDRESS]
+    date_of_birth  1973-09-09                               -> 1973-**-**
+    income         111507.59                                -> 100k-150k
+
+customer_id 146
+    first_name     Sarah                                    -> S***
+    last_name      Jones                                    -> J***
+    email          sarah.jones146@example.com               -> s***@example.com
+    phone          830-958-4920                             -> ***-***-4920
+    address        8800 Pine Road, Georgetown, OH 45121     -> [MASKED ADDRESS]
+    date_of_birth  1960-01-22                               -> 1960-**-**
+    income         (empty)                                  -> (empty)
+
+customer_id 147
+    first_name     (empty)                                  -> (empty)
+    last_name      Perez                                    -> P***
+    email          michael.perez147@example.org             -> m***@example.org
+    phone          205-763-3587                             -> ***-***-3587
+    address        7922 Pine Road, Clinton, NY 13323        -> [MASKED ADDRESS]
+    date_of_birth  1971-11-16                               -> 1971-**-**
+    income         96087.55                                 -> 50k-100k
+
+============================================================
+3. LEAK CHECKS
+============================================================
+               values_masked  original_values_left  empty_before  empty_after
+first_name               212                     0             8            8
+last_name                216                     0             4            4
+email                    212                     0             8            8
+phone                    212                     0             8            8
+address                  212                     0             8            8
+date_of_birth            208                     0            12           12
+income                   208                     0            12           12
+
+PII patterns found in masked data: {'email': 0, 'phone': 0}
+
+============================================================
+4. RESIDUAL RISK
+============================================================
+Records unique by initials + birth year: 190 of 196
+Masked data still needs access control; it is safer, not anonymous.
